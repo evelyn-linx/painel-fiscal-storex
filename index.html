@@ -125,6 +125,7 @@ body{margin:0;background:#fff}
 .rt-track span{height:100%}
 .rt-dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:var(--cds-gap-md)}
 .rt-dl .rt-card{display:grid;gap:6px;align-content:start}
+.rt-fonte{font-size:12.5px;font-weight:600;color:var(--cds-chart-categorical-1, #0071e3);text-decoration:none}.rt-fonte:hover{text-decoration:underline}.rt-table td.rt-k a{color:var(--cds-chart-categorical-1, #0071e3);text-decoration:none}.rt-table td.rt-k a:hover{text-decoration:underline}
 .rt-dl .rt-d{font-size:12px;font-weight:600;color:var(--color-fg-muted)}
 .rt-dl .rt-t{font-weight:600;font-size:16px;letter-spacing:-.01em}
 .rt-dl p{margin:0;font-size:13px;color:var(--color-fg-muted)}
@@ -409,11 +410,16 @@ body{margin:0;background:#fff}
   <section class="rt-sec" id="prazos" data-ptab-panel="prazos">
     <div><h2 class="rt-h2">Datas que não podem passar</h2><p class="rt-sub">Prazos do governo. A contagem é a partir de hoje.</p></div>
     <div class="rt-dl">
-      <div class="rt-card"><div class="rt-d">01 dez 2026</div><div class="rt-t">3ª onda</div><div class="rt-cd" data-draw="cd-1">—</div><p>Só ficou a NF-e de quem paga IBS/CBS sem ser contribuinte do ICMS. Água, gás e aluguel de imóveis foram para 01/01/2027; plataformas e venda de imóveis para 01/03/2027 (Ato Conjunto nº 7).</p></div>
-      <div class="rt-card rt-key"><div class="rt-d">01 jan 2027</div><div class="rt-t">CBS cobrada</div><div class="rt-cd" data-draw="cd-2">—</div><p>A CBS começa a ser cobrada e PIS/Cofins acabam. Do Simples, só a NFS-e entra agora: NF-e e NFC-e do Simples ficaram para 01/03/2027.</p></div>
-      <div class="rt-card"><div class="rt-d">Sem data</div><div class="rt-t">Nota recusada sem IBS/CBS</div><div class="rt-cd">—</div><p>A Sefaz vai voltar a recusar notas sem esses campos. Data ainda não anunciada.</p></div>
-      <div class="rt-card"><div class="rt-d">01 jan 2029</div><div class="rt-t">ICMS e ISS começam a cair</div><div class="rt-cd" data-draw="cd-3">—</div><p>Os impostos antigos diminuem até sumir em 2033.</p></div>
+      <div class="rt-card"><div class="rt-d">01 dez 2026</div><div class="rt-t">3ª onda</div><div class="rt-cd" data-draw="cd-1">—</div><p>Só ficou a NF-e de quem paga IBS/CBS sem ser contribuinte do ICMS. Água, gás e aluguel de imóveis foram para 01/01/2027; plataformas e venda de imóveis para 01/03/2027 (Ato Conjunto nº 7).</p><a class="rt-fonte" href="https://cgibs.gov.br/upload/arquivos/202611/13061456-ato-conjunto-7-rfb-cgibs-alteracao-ato-4.pdf" target="_blank" rel="noopener">Ato Conjunto nº 7 ↗</a></div>
+      <div class="rt-card rt-key"><div class="rt-d">01 jan 2027</div><div class="rt-t">CBS cobrada</div><div class="rt-cd" data-draw="cd-2">—</div><p>A CBS começa a ser cobrada e PIS/Cofins acabam. Do Simples, só a NFS-e entra agora: NF-e e NFC-e do Simples ficaram para 01/03/2027.</p><a class="rt-fonte" href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener">LC 214/2025 ↗</a> <a class="rt-fonte" href="https://cgibs.gov.br/upload/arquivos/202611/13061456-ato-conjunto-7-rfb-cgibs-alteracao-ato-4.pdf" target="_blank" rel="noopener">Ato Conjunto nº 7 ↗</a></div>
+      <div class="rt-card"><div class="rt-d">Sem data</div><div class="rt-t">Nota recusada sem IBS/CBS</div><div class="rt-cd">—</div><p>A Sefaz vai voltar a recusar notas sem esses campos. Data ainda não anunciada.</p><a class="rt-fonte" href="https://dfe-portal.svrs.rs.gov.br/NFe/Documentos" target="_blank" rel="noopener">NT 2025.002 no Portal da NF-e ↗</a></div>
+      <div class="rt-card"><div class="rt-d">01 jan 2029</div><div class="rt-t">ICMS e ISS começam a cair</div><div class="rt-cd" data-draw="cd-3">—</div><p>Os impostos antigos diminuem até sumir em 2033.</p><a class="rt-fonte" href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener">LC 214/2025 ↗</a></div>
     </div>
+  </section>
+
+  <section class="rt-sec" id="todas-datas" data-ptab-panel="prazos">
+    <div><h2 class="rt-h2">Todas as datas do governo</h2><p class="rt-sub">Cada norma com a data oficial e o link para conferir.</p></div>
+    <div class="rt-card rt-tw"><table class="rt-table"><thead><tr><th>Norma</th><th class="rt-center">Data oficial</th><th>Fonte</th></tr></thead><tbody data-draw="prazos-t"></tbody></table></div>
   </section>
 
   <details class="rt-card rt-gloss" id="glossario" data-ptab-panel="prazos">
@@ -435,6 +441,7 @@ body{margin:0;background:#fff}
 
 <script>
 window.RT = {
+  jira: (k) => { const a = document.createElement('a'); a.href = 'https://jira.linx.com.br/browse/' + encodeURIComponent(k); a.target = '_blank'; a.rel = 'noopener'; a.title = 'Abrir ' + k + ' no Jira'; a.textContent = k + ' ↗'; return a; },
   fmt: (n) => d3.format(',d')(n).replace(/,/g, '.'),
   hojeISO: () => { const t = new Date(); return new Date(Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())).toISOString().slice(0, 10); },
   addDias: (iso, n) => new Date(Date.parse(iso + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10),
@@ -692,7 +699,21 @@ dash.draw('urg-t', (el) => {
     btn.onclick = () => tipw.classList.toggle('rt-open');
     tipw.append(btn, pop); box.appendChild(tipw);
     td.appendChild(box);
-    const k = tr.insertCell(); k.className = 'rt-k'; k.textContent = r.chave;
+    const k = tr.insertCell(); k.className = 'rt-k'; k.appendChild(R.jira(r.chave));
+  });
+});
+
+dash.draw('prazos-t', (el) => {
+  el.textContent = '';
+  const ps = ((window.__DADOS || {}).prazos || []).filter((p) => p.fonte || p.data).slice().sort((a, b) => (a.data || '9999').localeCompare(b.data || '9999'));
+  ps.forEach((p) => {
+    const tr = el.insertRow();
+    tr.insertCell().textContent = p.norma;
+    const td = tr.insertCell(); td.className = 'rt-center'; const b = document.createElement('b'); b.textContent = p.data ? R.dataBR(p.data) : 'Sem data oficial'; td.appendChild(b);
+    if (p.data) { const n = R.dias(p.data); const s = document.createElement('div'); s.style.cssText = 'font-size:12px;color:var(--color-fg-muted)'; s.textContent = n <= 0 ? 'já vale' : 'faltam ' + n + (n === 1 ? ' dia' : ' dias'); td.appendChild(s); }
+    const tf = tr.insertCell();
+    if (p.fonte && /^https:\/\//.test(p.fonte)) { const a = document.createElement('a'); a.className = 'rt-fonte'; a.href = p.fonte; a.target = '_blank'; a.rel = 'noopener'; a.textContent = (p.fonte_nome || 'Fonte oficial') + ' ↗'; tf.appendChild(a); }
+    else tf.textContent = p.fonte_nome || '—';
   });
 });
 
@@ -759,7 +780,7 @@ dash.draw('evolucao', (el) => {
       if (r.feito) st = pill('Entregue em ' + R.dataBR(r.resolvido || r.entrega).slice(0, 5), 'var(--color-ok)');
       else if (r.entrega) { const n = R.dias(r.entrega); st = n < 0 ? pill('Atrasada ' + (-n) + (n === -1 ? ' dia' : ' dias'), 'var(--color-bad)') : n === 0 ? pill('Vence hoje', 'var(--color-bad)') : pill('Faltam ' + n + (n === 1 ? ' dia' : ' dias'), n <= 30 ? 'var(--color-warn)' : 'var(--color-fg-muted)'); }
       caixa(tr.insertCell(), r.entrega, st);
-      const k = tr.insertCell(); k.className = 'rt-k'; k.textContent = r.chave;
+      const k = tr.insertCell(); k.className = 'rt-k'; k.appendChild(R.jira(r.chave));
     });
   });
   document.querySelectorAll('#f-ict').forEach((s) => s.addEventListener('change', () => dash.setParams({ ict: s.value || null })));
