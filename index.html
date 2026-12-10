@@ -408,13 +408,14 @@ body{margin:0;background:#fff}
   </section>
 
   <section class="rt-sec" id="prazos" data-ptab-panel="prazos">
-    <div><h2 class="rt-h2">Datas que não podem passar</h2><p class="rt-sub">Prazos do governo. A contagem é a partir de hoje.</p></div>
+    <div><h2 class="rt-h2">Próximas datas do governo</h2><p class="rt-sub">Em ordem: o que muda em cada data e quantos dias faltam a partir de hoje.</p></div>
     <div class="rt-dl">
-      <div class="rt-card"><div class="rt-d">01 dez 2026</div><div class="rt-t">3ª onda</div><div class="rt-cd" data-draw="cd-1">—</div><p>Só ficou a NF-e de quem paga IBS/CBS sem ser contribuinte do ICMS. Água, gás e aluguel de imóveis foram para 01/01/2027; plataformas e venda de imóveis para 01/03/2027 (Ato Conjunto nº 7).</p><a class="rt-fonte" href="https://cgibs.gov.br/upload/arquivos/202611/13061456-ato-conjunto-7-rfb-cgibs-alteracao-ato-4.pdf" target="_blank" rel="noopener">Ato Conjunto nº 7 ↗</a></div>
-      <div class="rt-card rt-key"><div class="rt-d">01 jan 2027</div><div class="rt-t">CBS cobrada</div><div class="rt-cd" data-draw="cd-2">—</div><p>A CBS começa a ser cobrada e PIS/Cofins acabam. Do Simples, só a NFS-e entra agora: NF-e e NFC-e do Simples ficaram para 01/03/2027.</p><a class="rt-fonte" href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener">LC 214/2025 ↗</a> <a class="rt-fonte" href="https://cgibs.gov.br/upload/arquivos/202611/13061456-ato-conjunto-7-rfb-cgibs-alteracao-ato-4.pdf" target="_blank" rel="noopener">Ato Conjunto nº 7 ↗</a></div>
-      <div class="rt-card"><div class="rt-d">Sem data</div><div class="rt-t">Nota recusada sem IBS/CBS</div><div class="rt-cd">—</div><p>A Sefaz vai voltar a recusar notas sem esses campos. Data ainda não anunciada.</p><a class="rt-fonte" href="https://dfe-portal.svrs.rs.gov.br/NFe/Documentos" target="_blank" rel="noopener">NT 2025.002 no Portal da NF-e ↗</a></div>
-      <div class="rt-card"><div class="rt-d">01 jan 2029</div><div class="rt-t">ICMS e ISS começam a cair</div><div class="rt-cd" data-draw="cd-3">—</div><p>Os impostos antigos diminuem até sumir em 2033.</p><a class="rt-fonte" href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener">LC 214/2025 ↗</a></div>
+      <div class="rt-card rt-key"><div class="rt-d">14 dez 2026</div><div class="rt-cd" data-draw="cd-1">—</div><div class="rt-t">Notas técnicas entram em produção</div><p>Valor líquido do produto (NT 2026.008), vínculo com o pagamento (NT 2026.006), Simples (NT 2026.005) e outras. A nota precisa sair no formato novo.</p><a class="rt-fonte" href="https://cgibs.gov.br/upload/arquivos/202612/01174325-ato-tecnico-conjunto-13-2026-dfes-nfse-dere.pdf" target="_blank" rel="noopener">Ato Técnico Conjunto 13 ↗</a></div>
+      <div class="rt-card"><div class="rt-d">01 jan 2027</div><div class="rt-cd" data-draw="cd-2">—</div><div class="rt-t">CBS começa a ser cobrada</div><p>PIS e Cofins acabam. A CBS deixa de ser teste e passa a ser imposto de verdade.</p><a class="rt-fonte" href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" target="_blank" rel="noopener">LC 214/2025 ↗</a></div>
+      <div class="rt-card"><div class="rt-d">18 jan 2027</div><div class="rt-cd" data-draw="cd-3">—</div><div class="rt-t">Eventos novos da reforma</div><p>Começa a 1ª parte da NT 2026.011 (eventos novos na nota). A 2ª parte entra em 05/04/2027.</p><a class="rt-fonte" href="https://dfe-portal.svrs.rs.gov.br/NFe/Documentos" target="_blank" rel="noopener">Portal da NF-e ↗</a></div>
+      <div class="rt-card"><div class="rt-d">01 mar 2027</div><div class="rt-cd" data-draw="cd-4">—</div><div class="rt-t">Simples Nacional na NF-e e NFC-e</div><p>Empresas do Simples passam a informar IBS/CBS na nota. A nota sem o ICMS previsto passa a ser recusada.</p><a class="rt-fonte" href="https://cgibs.gov.br/upload/arquivos/202611/13061456-ato-conjunto-7-rfb-cgibs-alteracao-ato-4.pdf" target="_blank" rel="noopener">Ato Conjunto nº 7 ↗</a></div>
     </div>
+    <p class="rt-help">Mais para frente: em 2029 o ICMS e o ISS começam a diminuir, até acabar em 2033. Ainda sem data: a Sefaz recusar nota sem IBS/CBS. A lista completa está logo abaixo.</p>
   </section>
 
   <section class="rt-sec" id="todas-datas" data-ptab-panel="prazos">
@@ -600,8 +601,8 @@ dash.draw('t-saldo-txt', (el) => { const d = dash.data('resumo'); if (d.status !
 dash.draw('periodo-txt', (el) => { const p = dash.params(), j = R.janela(p); el.textContent = j.custom ? 'dias de ' + R.dataBR(j.inicio) + ' a ' + R.dataBR(j.fim) : 'últimos ' + j.n + ' dias'; });
 dash.draw('nome-prod', (el) => { const prod = dash.params().produto; if (!prod) { el.textContent = 'Todos os produtos'; return; } const d = dash.data('produtos'); const r = d.status === 'ok' ? d.data.find((x) => x.produto === prod) : null; el.textContent = r ? r.nome : prod; });
 dash.draw('t-dias', (el) => { const n = R.dias('2027-01-01'); el.textContent = n > 0 ? String(n) : 'Em vigor'; });
-const cd = (iso) => (el) => { const n = R.dias(iso); el.textContent = n > 0 ? n + (n === 1 ? ' dia' : ' dias') : n === 0 ? 'Hoje' : 'Em vigor'; };
-dash.draw('cd-1', cd('2026-12-01')); dash.draw('cd-2', cd('2027-01-01')); dash.draw('cd-3', cd('2029-01-01'));
+const cd = (iso) => (el) => { const n = R.dias(iso); el.textContent = n > 0 ? 'Faltam ' + n + (n === 1 ? ' dia' : ' dias') : n === 0 ? 'É hoje' : 'Já vale'; };
+dash.draw('cd-1', cd('2026-12-14')); dash.draw('cd-2', cd('2027-01-01')); dash.draw('cd-3', cd('2027-01-18')); dash.draw('cd-4', cd('2027-03-01'));
 
 dash.draw('produto-sel', (sel) => {
   const d = dash.data('produtos');
