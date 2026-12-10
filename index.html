@@ -131,9 +131,9 @@ body{margin:0;background:#fff}
 .rt-dl p{margin:0;font-size:13px;color:var(--color-fg-muted)}
 .rt-dl .rt-cd{font-size:28px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .rt-key{outline:2px solid var(--color-bad);outline-offset:-2px}
-.rt-tw{overflow-x:auto;max-height:520px;overflow-y:auto}
+.rt-tw{overflow-x:auto;max-height:520px;overflow-y:auto;padding-top:0!important}
 .rt-table{width:100%;border-collapse:collapse;font-size:13px}
-.rt-table th{position:sticky;top:0;background:var(--color-panel);text-align:left;font-size:12px;font-weight:600;color:var(--color-fg-muted);padding:8px 10px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.rt-table th{position:sticky;top:0;z-index:2;box-shadow:0 2px 0 var(--color-border-line),0 8px 10px -8px rgba(0,0,0,.35);padding-top:12px!important;padding-bottom:12px!important;background:var(--color-panel);text-align:left;font-size:12px;font-weight:600;color:var(--color-fg-muted);padding:8px 10px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
 .rt-table td{padding:10px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
 .rt-table tr:last-child td{border-bottom:0}
 .rt-table td.rt-k{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;color:var(--color-fg-muted);white-space:nowrap}
@@ -419,7 +419,7 @@ body{margin:0;background:#fff}
 
   <section class="rt-sec" id="todas-datas" data-ptab-panel="prazos">
     <div><h2 class="rt-h2">Todas as datas do governo</h2><p class="rt-sub">Cada norma com a data oficial e o link para conferir.</p></div>
-    <div class="rt-card rt-tw"><table class="rt-table"><thead><tr><th>Norma</th><th class="rt-center">Data oficial</th><th>Fonte</th></tr></thead><tbody data-draw="prazos-t"></tbody></table></div>
+    <div class="rt-card rt-tw" style="max-height:none;overflow-y:visible"><table class="rt-table"><thead><tr><th>Norma</th><th class="rt-center">Data oficial</th><th>Fonte</th></tr></thead><tbody data-draw="prazos-t"></tbody></table></div>
   </section>
 
   <details class="rt-card rt-gloss" id="glossario" data-ptab-panel="prazos">
